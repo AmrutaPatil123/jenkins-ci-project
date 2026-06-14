@@ -18,14 +18,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo '===== Building project ====='
-                sh 'mvn clean compile -DskipTests'
+                bat 'mvn clean compile -DskipTests'
             }
         }
 
         stage('Run Selenium Tests') {
             steps {
                 echo '===== Running Selenium Tests ====='
-                sh 'mvn test'
+                bat 'mvn test'
             }
             post {
                 always {
@@ -48,17 +48,17 @@ pipeline {
             parallel {
                 stage('Valid Login') {
                     steps {
-                        sh 'mvn test -Dtest=LoginTest#testValidLogin || true'
+                        bat 'mvn test -Dtest=LoginTest#testValidLogin || exit 0'
                     }
                 }
                 stage('Invalid Login') {
                     steps {
-                        sh 'mvn test -Dtest=LoginTest#testInvalidLogin || true'
+                        bat 'mvn test -Dtest=LoginTest#testInvalidLogin || exit 0'
                     }
                 }
                 stage('Empty Fields') {
                     steps {
-                        sh 'mvn test -Dtest=LoginTest#testEmptyFieldsLogin || true'
+                        bat 'mvn test -Dtest=LoginTest#testEmptyFieldsLogin || exit 0'
                     }
                 }
             }
